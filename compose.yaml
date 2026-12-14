@@ -19,6 +19,11 @@ services:
       context: .
     image: ${GATEWAY_IMAGE:-pushsdk-gateway:local}
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: '10m'
+        max-file: '3'
     env_file:
       - ${GATEWAY_ENV_FILE:?set GATEWAY_ENV_FILE to a protected environment file}
       - ${TERMINAL_SECRETS_FILE:?set TERMINAL_SECRETS_FILE to protected terminal credentials}
